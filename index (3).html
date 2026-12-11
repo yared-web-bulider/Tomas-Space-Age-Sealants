@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SPACE AGE SEALANTS LLC — Multi-Day Boat &amp; RV System X Ceramic | SWFL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // =========================================================================
+    // CLIENT CONFIGURATION — SPACE AGE SEALANTS LLC (THOMAS HALVORSEN)
+    // Place your two matching Boat/RV videos in the same folder as index.html:
+    //   • hero-mobile.mp4   (9:16 Vertical Video — Auto-loads on Mobile/Portrait)
+    //   • hero-desktop.mp4  (16:9 Widescreen Video — Auto-loads on Desktop/Landscape)
+    //   • before.jpg & after.jpg (Optional Real Before/After Slider Photos)
+    // =========================================================================
+    const BUSINESS_CONFIG = {
+      name: "SPACE AGE SEALANTS LLC",
+      owner: "Thomas Halvorsen",
+      city: "SWFL Marine & RV • Marco Island → Sarasota",
+      phone: "12392447671",
+      displayPhone: "(239) 244-7671",
+      email: "spaceagesealantsllc@yahoo.com",
+      facebookUrl: "https://www.facebook.com/profile.php?id=61578512172652",
+      promoLabel: "Online Project Credit",
+      mobileVideo: "hero-mobile.mp4",
+      desktopVideo: "hero-desktop.mp4",
+      beforeImg: "before.jpg",
+      afterImg: "after.jpg"
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #030508;
+      --bg-elevated: #080d15;
+      --surface: rgba(11, 17, 28, 0.78);
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.22);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #22d3ee;
+      --cyan-bright: #67e8f9;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --cyan-border: rgba(34, 211, 238, 0.38);
+      --emerald: #34d399;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .bg-grid-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 20%, #000 10%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 20%, #000 10%, transparent 85%);
+    }
+
+    /* =====================================================================
+       RESPONSIVE TOP NAVBAR (Mobile Clean + Desktop Full Navigation)
+       ===================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+      border-bottom: 1px solid transparent;
+      background: linear-gradient(180deg, rgba(3, 5, 8, 0.82) 0%, rgba(3, 5, 8, 0) 100%);
+    }
+
+    .navbar.scrolled {
+      background: rgba(3, 5, 8, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--hairline);
+    }
+
+    @media (min-width: 1024px) {
+      .navbar { padding: 18px 32px; }
+      .navbar.scrolled { padding: 13px 32px; }
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 400px) {
+      .brand-name { font-size: 14px; }
+    }
+
+    @media (min-width: 1024px) {
+      .brand-name { font-size: 16px; letter-spacing: 0.05em; }
+    }
+
+    .brand-orb {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      flex-shrink: 0;
+      animation: orbPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+
+    .brand-loc {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 1024px) {
+      .brand-loc { font-size: 10px; }
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #cbd5e1;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--cyan);
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(8, 13, 21, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+
+    .nav-phone:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .nav-phone-label { display: none; }
+
+    @media (min-width: 768px) {
+      .nav-phone { padding: 0 16px; min-height: 40px; }
+      .nav-phone-label { display: inline; }
+    }
+
+    .nav-cta {
+      border: 1px solid var(--cyan);
+      background: var(--cyan);
+      color: #030508;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .nav-cta { min-height: 40px; padding: 0 18px; font-size: 11px; }
+    }
+
+    .nav-cta:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.4);
+    }
+
+    .nav-cta:active { transform: scale(0.96); }
+
+    /* =====================================================================
+       HERO — DUAL-VIDEO ENGINE (9:16 Mobile + 16:9 Desktop Editorial Layout)
+       ===================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 26%, #0b2238 0%, #030508 74%);
+      z-index: 2;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        min-height: 100vh;
+        justify-content: center;
+      }
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      z-index: 2;
+      opacity: 0;
+      filter: contrast(1.05) brightness(0.9) saturate(1.06);
+      transition: opacity 0.65s ease;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-video {
+        object-position: center center;
+        filter: contrast(1.06) brightness(0.84) saturate(1.08);
+      }
+    }
+
+    .hero-video.ready {
+      opacity: 0.9;
+    }
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    #particleCanvas.video-active {
+      opacity: 0;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg,
+          rgba(3, 5, 8, 0.54) 0%,
+          rgba(3, 5, 8, 0.06) 26%,
+          rgba(3, 5, 8, 0.18) 50%,
+          rgba(3, 5, 8, 0.88) 78%,
+          #030508 98%
+        );
+    }
+
+    @media (min-width: 1024px) {
+      .hero-vignette {
+        background:
+          linear-gradient(90deg,
+            rgba(3, 5, 8, 0.90) 0%,
+            rgba(3, 5, 8, 0.64) 44%,
+            rgba(3, 5, 8, 0.22) 76%,
+            rgba(3, 5, 8, 0.35) 100%
+          ),
+          linear-gradient(180deg,
+            rgba(3, 5, 8, 0.58) 0%,
+            rgba(3, 5, 8, 0.0) 24%,
+            rgba(3, 5, 8, 0.0) 72%,
+            #030508 100%
+          );
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 128px 18px 34px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content {
+        padding: 132px 32px 64px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(320px, 390px);
+        align-items: end;
+        gap: 48px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      background: rgba(3, 5, 8, 0.7);
+      border: 1px solid rgba(34, 211, 238, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 15px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-kicker { font-size: 10.5px; padding: 7px 15px; margin-bottom: 18px; }
+    }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 8.2vw, 68px);
+      font-weight: 800;
+      line-height: 0.99;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      max-width: 780px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.78);
+    }
+
+    .hero-title .shimmer-text {
+      display: block;
+      background: linear-gradient(95deg, #ffffff 0%, #22d3ee 50%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 5s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      to { background-position: 200% center; }
+    }
+
+    .hero-desc {
+      font-size: clamp(13.5px, 3.5vw, 17px);
+      color: #dbe6f3;
+      max-width: 570px;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-cta-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 540px;
+    }
+
+    @media (min-width: 520px) {
+      .hero-cta-group {
+        grid-template-columns: 1.12fr 1fr;
+      }
+    }
+
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: #ffffff;
+      color: #030508;
+      border: none;
+      border-radius: 999px;
+      min-height: 52px;
+      padding: 14px 24px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 32px rgba(34, 211, 238, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-luxury::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      transform: skewX(-22deg);
+      animation: btnSweep 4.2s ease-in-out infinite;
+    }
+
+    @keyframes btnSweep {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-luxury:hover {
+      background: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(34, 211, 238, 0.42);
+    }
+
+    .btn-luxury:active { transform: scale(0.98); }
+
+    .btn-call-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--cyan-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      border-radius: 999px;
+      min-height: 52px;
+      padding: 14px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .btn-call-hero:hover {
+      background: var(--cyan);
+      color: #030508;
+      transform: translateY(-2px);
+    }
+
+    .btn-call-hero:active { transform: scale(0.98); }
+
+    .hero-meta-bar {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(15px, 3.6vw, 22px);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .meta-item span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      line-height: 1.3;
+      display: block;
+      margin-top: 2px;
+    }
+
+    @media (min-width: 1024px) {
+      .meta-item span { font-size: 10px; }
+    }
+
+    /* Desktop-Only Hero Right Quick-Dispatch Spec Card */
+    .desktop-hero-card {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-hero-card {
+        display: block;
+        background: rgba(6, 10, 18, 0.78);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid rgba(34, 211, 238, 0.34);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
+      }
+
+      .dhc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .dhc-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .dhc-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--emerald);
+      }
+
+      .dhc-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .dhc-sub {
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        margin-bottom: 16px;
+        line-height: 1.5;
+      }
+
+      .dhc-quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .dhc-chip {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--hairline);
+        color: #e2e8f0;
+        border-radius: 12px;
+        padding: 11px 10px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .dhc-chip:hover {
+        border-color: var(--cyan);
+        background: var(--cyan-soft);
+        transform: translateY(-1px);
+      }
+
+      .dhc-chip strong {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .dhc-chip span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--cyan);
+      }
+
+      .dhc-foot {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* =====================================================================
+       SHARED SECTIONS & INTERACTIVE SPOTLIGHT CARDS
+       ===================================================================== */
+    main {
+      position: relative;
+      z-index: 4;
+    }
+
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 58px 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 1024px) {
+      .section { padding: 88px 32px; }
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: clamp(24px, 5.4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.07;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      max-width: 740px;
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(16, 24, 38, 0.78), rgba(7, 10, 16, 0.94));
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-expo), box-shadow 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(34, 211, 238, 0.13),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--cyan-border);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
+    }
+
+    .creds-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 8px;
+    }
+
+    @media (min-width: 1024px) {
+      .creds-wrap { padding: 32px 32px 16px; }
+    }
+
+    .creds-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .creds-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+
+    .cred-badge-card {
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      border-color: rgba(34, 211, 238, 0.2);
+    }
+
+    @media (min-width: 1024px) {
+      .cred-badge-card { padding: 22px; }
+    }
+
+    .cred-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(34, 211, 238, 0.11);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cred-badge-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .cred-badge-card p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* =====================================================================
+       BEFORE / AFTER OXIDATION LAB (Stacked on Mobile -> 2-Col Split on Desktop)
+       ===================================================================== */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .lab-layout {
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+        gap: 36px;
+      }
+    }
+
+    .compare-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 480px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--cyan-border);
+      background: #060910;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    @media (min-width: 768px) {
+      .compare-shell { aspect-ratio: 16 / 10; }
+    }
+
+    .lab-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lab-spec-item {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 17, 28, 0.68);
+      border: 1px solid var(--hairline);
+    }
+
+    .lab-spec-item strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .lab-spec-item span {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .compare-canvas, .compare-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .compare-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 var(--split, 50%));
+      -webkit-clip-path: inset(0 0 0 var(--split, 50%));
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split, 50%);
+      width: 2px;
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.25), #22d3ee, #ffffff, #22d3ee, rgba(34, 211, 238, 0.25));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.9);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: var(--split, 50%);
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(3, 5, 8, 0.88);
+      border: 2px solid var(--cyan);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.55);
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .compare-tag {
+      position: absolute;
+      top: 12px;
+      z-index: 8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .compare-tag { font-size: 10px; padding: 6px 13px; top: 16px; }
+      .compare-tag.left { left: 16px; }
+      .compare-tag.right { right: 16px; }
+    }
+
+    .compare-tag.left {
+      left: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
+    }
+
+    .compare-tag.right {
+      right: 12px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1px solid var(--cyan);
+      color: #fff;
+    }
+
+    .compare-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(3, 5, 8, 0.78);
+      border: 1px solid var(--hairline);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .coverage-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    }
+
+    .process-card {
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: rgba(34, 211, 238, 0.28);
+    }
+
+    @media (min-width: 1024px) {
+      .process-card { padding: 32px 28px; }
+    }
+
+    .process-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .process-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .process-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      margin-bottom: 20px;
+    }
+
+    .zone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 999px;
+      padding: 7px 14px;
+      width: fit-content;
+    }
+
+    .local-auto-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .local-auto-note strong { color: #e2e8f0; }
+
+    .packages-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 1024px) {
+      .packages-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .packages-header-row .section-sub {
+        margin-bottom: 0;
+      }
+    }
+
+    .class-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .class-switcher {
+        display: flex;
+        flex-wrap: wrap;
+      }
+    }
+
+    .class-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      min-height: 42px;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .class-pill:hover {
+      border-color: var(--cyan-border);
+      color: #fff;
+    }
+
+    .class-pill.active {
+      background: var(--cyan);
+      color: #030508;
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.32);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .packages-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    }
+
+    .package-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 22px;
+    }
+
+    @media (min-width: 1024px) {
+      .package-card { padding: 32px 26px; }
+    }
+
+    .package-card.featured {
+      background: linear-gradient(165deg, rgba(34, 211, 238, 0.13) 0%, #080c13 55%);
+      border-color: var(--cyan-border);
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .pkg-title {
+      font-size: 21px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pkg-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pkg-price-from {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .pkg-price-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pkg-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+
+    .pkg-features li {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .pkg-features li svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--cyan);
+    }
+
+    .pkg-select-btn {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .package-card.featured .pkg-select-btn {
+      background: var(--cyan);
+      color: #030508;
+      border-color: var(--cyan);
+    }
+
+    .pkg-select-btn:hover {
+      background: #fff;
+      color: #030508;
+      border-color: #fff;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+
+    .review-card { padding: 24px; }
+
+    .stars {
+      color: var(--cyan);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .review-author {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .review-car {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .closing-band {
+      max-width: 1240px;
+      margin: 0 auto 44px;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .closing-band { padding: 0 32px; }
+    }
+
+    .closing-card {
+      border: 1px solid var(--cyan-border);
+      border-radius: 24px;
+      padding: 40px 22px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 75% 85% at 50% 0%, rgba(34, 211, 238, 0.16), transparent 72%),
+        #070b12;
+    }
+
+    @media (min-width: 1024px) {
+      .closing-card { padding: 60px 40px; }
+    }
+
+    .closing-card h2 {
+      font-size: clamp(23px, 5vw, 42px);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .closing-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 26px;
+    }
+
+    .closing-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 490px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 520px) {
+      .closing-actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 26px 18px 104px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    @media (min-width: 1024px) {
+      footer { padding: 30px 32px 44px; }
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .floating-bar {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 14px;
+      right: 14px;
+      z-index: 55;
+      max-width: 460px;
+      margin: 0 auto;
+      background: rgba(7, 11, 18, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(34, 211, 238, 0.36);
+      border-radius: 999px;
+      padding: 7px 7px 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-expo);
+    }
+
+    @media (min-width: 1024px) {
+      .floating-bar {
+        left: auto;
+        right: 28px;
+        bottom: 24px;
+        margin: 0;
+        min-width: 340px;
+      }
+    }
+
+    .floating-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .floating-info { min-width: 0; }
+
+    .floating-info span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .floating-info strong {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .floating-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .floating-call {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .floating-trigger {
+      background: var(--cyan);
+      color: #030508;
+      border: none;
+      border-radius: 999px;
+      height: 42px;
+      padding: 0 16px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .quote-drawer {
+      position: fixed;
+      z-index: 100;
+      background: #070b12;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s var(--ease-expo);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 92svh;
+      border-top: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 24px 24px 0 0;
+      transform: translateY(105%);
+    }
+
+    @media (min-width: 768px) {
+      .quote-drawer {
+        top: 0;
+        bottom: 0;
+        left: auto;
+        right: 0;
+        width: 480px;
+        max-height: 100vh;
+        border-top: none;
+        border-left: 1px solid rgba(34, 211, 238, 0.32);
+        border-radius: 0;
+        transform: translateX(105%);
+      }
+    }
+
+    .quote-drawer.open {
+      transform: translate(0, 0);
+    }
+
+    .drawer-header {
+      padding: 16px 22px 14px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-title-wrap span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .drawer-title-wrap h3 {
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 18px 22px 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .field-group { margin-bottom: 20px; }
+
+    .field-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .opt-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .opt-card.active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .opt-title { font-size: 12.5px; font-weight: 700; }
+    .opt-sub { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+    .pkg-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pkg-opt.active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .pkg-opt-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .pkg-opt.active .pkg-opt-price { color: var(--cyan); }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 10px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn.active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: #fff;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+
+    .toggle-item:last-child { border-bottom: none; }
+
+    .toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .toggle-delta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .toggle-delta.credit { color: var(--emerald); }
+
+    .switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      transition: background 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.22s var(--ease-expo);
+    }
+
+    .toggle-item.active .switch { background: var(--cyan); }
+    .toggle-item.active.credit-row .switch { background: var(--emerald); }
+    .toggle-item.active .switch::after { transform: translateX(18px); background: #030508; }
+
+    .sms-preview-card {
+      background: #030508;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+
+    .drawer-footer {
+      padding: 14px 22px max(16px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--hairline);
+      background: rgba(5, 8, 14, 0.98);
+      flex-shrink: 0;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 11px;
+    }
+
+    .total-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .total-nums {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .old-amt {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .live-amt {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .drawer-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .call-quote-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: #ffffff;
+      color: #030508;
+      border-radius: 999px;
+      min-height: 48px;
+      padding: 12px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .send-quote-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--cyan);
+      color: #030508;
+      border-radius: 999px;
+      min-height: 48px;
+      padding: 12px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .send-quote-btn:active, .call-quote-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid-layer"></div>
+
+  <!-- Responsive Top Navigation (Clean Mobile + Full Desktop Menu) -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-name"><span class="brand-orb"></span> <span id="bizName">SPACE AGE SEALANTS LLC</span></span>
+        <span class="brand-loc" id="bizCity">SWFL Marine &amp; RV • Marco Island → Sarasota</span>
+      </a>
+
+      <div class="nav-links" aria-label="Primary Navigation">
+        <a href="#transformation">Surface Lab</a>
+        <a href="#coverage">Marine &amp; RV</a>
+        <a href="#packages">Estimates</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="tel:12392447671" class="nav-phone" id="navPhoneLink" aria-label="Call Thomas">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="nav-phone-label" id="navPhoneText">(239) 244-7671</span>
+        </a>
+        <button type="button" class="nav-cta" data-open-drawer>Get Quote</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dual-Video Hero (9:16 Mobile Video + 16:9 Desktop Video & Editorial Grid) -->
+  <section class="hero" id="hero">
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span>CERTIFIED SYSTEM X • 18 YRS PRO EXPERIENCE</span>
+        </div>
+        <h1 class="hero-title">
+          Multi-Day Boat &amp; RV
+          <span class="shimmer-text">Oxidation &amp; System X Gloss.</span>
+        </h1>
+        <p class="hero-desc">
+          Owner-operated gelcoat compounding, fiberglass oxidation removal, and System X Ceramic protection for Boats &amp; RVs. Mobile dispatch from Marco Island up to Sarasota.
+        </p>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn-luxury" data-open-drawer>
+            Price Your Boat / RV
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <a href="tel:12392447671" class="btn-call-hero" id="heroCallBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Thomas • (239) 244-7671
+          </a>
+        </div>
+
+        <div class="hero-meta-bar">
+          <div class="meta-item">
+            <strong class="count-up" data-target="18" data-suffix="+ Yrs">18+ Yrs</strong>
+            <span>Pro Experience</span>
+          </div>
+          <div class="meta-item">
+            <strong class="count-up" data-target="100" data-suffix="%">100%</strong>
+            <span>Recommended (15+ Reviews)</span>
+          </div>
+          <div class="meta-item">
+            <strong>Marco → Sarasota</strong>
+            <span>Marine &amp; RV Dispatch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop-Only Right Quick Launcher Panel -->
+      <aside class="desktop-hero-card" aria-label="Quick Boat and RV Estimate Launcher">
+        <div class="dhc-head">
+          <span class="dhc-badge">SWFL Mobile Dispatch</span>
+          <span class="dhc-status"><span class="kicker-dot"></span> Booking Multi-Day Slots</span>
+        </div>
+        <h2 class="dhc-title">10-Second Vessel &amp; Coach Estimator</h2>
+        <p class="dhc-sub">Select your Boat or RV class to launch instant length &amp; oxidation pricing straight to Thomas.</p>
+        <div class="dhc-quick-grid">
+          <button type="button" class="dhc-chip" data-quick-veh="0">
+            <strong>Boat / Console</strong>
+            <span>From $399 →</span>
+          </button>
+          <button type="button" class="dhc-chip" data-quick-veh="1">
+            <strong>Yacht / Cruiser</strong>
+            <span>From $649 →</span>
+          </button>
+          <button type="button" class="dhc-chip" data-quick-veh="2">
+            <strong>RV / Motorhome</strong>
+            <span>From $425 →</span>
+          </button>
+          <button type="button" class="dhc-chip" data-quick-veh="3">
+            <strong>5th Wheel / Trailer</strong>
+            <span>From $375 →</span>
+          </button>
+        </div>
+        <div class="dhc-foot">
+          <span>Licensed &amp; Insured</span>
+          <span>System X Certified</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- Verified Credentials Strip -->
+    <div class="creds-wrap reveal">
+      <div class="creds-grid">
+        <div class="spotlight-card cred-badge-card">
+          <div class="cred-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <h4>Authorized System X Installer</h4>
+            <p>Certified ceramic protection for Gelcoat, Fiberglass, Paint, Trim, Vinyl/Leather &amp; Glass (Carfax-registered warranties available).</p>
+          </div>
+        </div>
+
+        <div class="spotlight-card cred-badge-card">
+          <div class="cred-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <h4>18 Years Pro Experience</h4>
+            <p>Owner-operated by Thomas Halvorsen. Fully Licensed &amp; Insured across Southwest Florida marinas &amp; RV resorts.</p>
+          </div>
+        </div>
+
+        <div class="spotlight-card cred-badge-card">
+          <div class="cred-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <div>
+            <h4>Pro-Grade Chemistry</h4>
+            <p>Equipped with Ideal Auto Images, Blackline Car Care &amp; heavy-cut marine oxidation compounds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Before / After Oxidation vs System X Slider (2-Column on Desktop) -->
+    <section class="section" id="transformation">
+      <div class="reveal">
+        <div class="section-eyebrow">Gelcoat &amp; Fiberglass Restoration</div>
+        <h2 class="section-heading">Slide To Compare Salt Oxidation vs. System X Gloss.</h2>
+        <p class="section-sub">
+          Florida sun and Gulf salt turn unprotected gelcoat and RV roofs chalky fast. Drag left or right to see how multi-stage compounding and System X Ceramic restore deep hydrophobic mirror gloss.
+        </p>
+      </div>
+
+      <div class="lab-layout reveal">
+        <div class="compare-shell" id="compareShell" style="--split: 50%;">
+          <canvas id="beforeCanvas" class="compare-canvas"></canvas>
+          <img id="beforePhoto" class="compare-photo" alt="Before Oxidation" style="display:none;" />
+
+          <div class="compare-after-wrap">
+            <canvas id="afterCanvas" class="compare-canvas"></canvas>
+            <img id="afterPhoto" class="compare-photo" alt="After System X Ceramic" style="display:none;" />
+          </div>
+
+          <div class="compare-tag left">Before • Oxidized</div>
+          <div class="compare-tag right">After • System X</div>
+          <div class="compare-divider"></div>
+          <div class="compare-knob" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          </div>
+          <div class="compare-caption">◄ Drag To Inspect Ceramic Bond ►</div>
+        </div>
+
+        <div class="lab-specs">
+          <div class="lab-spec-item">
+            <strong>01. Salt-Neutralizing Snow Foam</strong>
+            <span>Strips heavy Gulf salt crust, waterline scum, and black RV streaks without harming gelcoat or marine brightwork.</span>
+          </div>
+          <div class="lab-spec-item">
+            <strong>02. Heavy-Cut Oxidation Compounding</strong>
+            <span>Multi-stage rotary &amp; dual-action correction eliminates chalky white UV haze and restores factory-deep color clarity.</span>
+          </div>
+          <div class="lab-spec-item">
+            <strong>03. System X Hydrophobic Lock</strong>
+            <span>Bonds at the molecular level so saltwater, fish blood, and road film bead and rinse off effortlessly for years.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Day Marine & RV Coverage -->
+    <section class="section" id="coverage">
+      <div class="reveal">
+        <div class="section-eyebrow">Multi-Day Project Specialists</div>
+        <h2 class="section-heading">Dedicated Mobile Dispatch For Boats &amp; RVs.</h2>
+        <p class="section-sub">
+          We bring commercial power, heavy-cut oxidation restoration, and System X Ceramic directly to your marina slip, lift, RV resort, or storage lot.
+        </p>
+      </div>
+
+      <div class="coverage-grid">
+        <article class="spotlight-card process-card reveal">
+          <div>
+            <div class="process-num">
+              <span>01 / MARINE &amp; YACHTS</span>
+              <span>MULTI-DAY</span>
+            </div>
+            <h3>Center Consoles, Cruisers &amp; Yachts</h3>
+            <p>Salt-neutralizing wash, multi-stage chalky gelcoat oxidation compounding, non-skid deck restoration, stainless brightwork, marine vinyl UV sealing, and System X Marine Ceramic.</p>
+          </div>
+          <div class="zone-pill">📍 Marco Island • Naples • Ft Myers • Cape Coral • Sarasota</div>
+        </article>
+
+        <article class="spotlight-card process-card reveal">
+          <div>
+            <div class="process-num">
+              <span>02 / RVs &amp; MOTORHOMES</span>
+              <span>MULTI-DAY</span>
+            </div>
+            <h3>Class A/B/C Coaches &amp; 5th Wheels</h3>
+            <p>Full-height roof &amp; awning scrub, black streak &amp; bug decontamination, fiberglass swirl and sun-fade correction, and multi-year UV System X ceramic sealing.</p>
+          </div>
+          <div class="zone-pill">📍 Marco Island up to Sarasota (Full SWFL Corridor)</div>
+        </article>
+      </div>
+
+      <div class="local-auto-note reveal">
+        <span><strong>Also own a daily driver or collector vehicle?</strong> Local automotive detailing &amp; Carfax-registered System X Coatings are available from Marco Island to Cape Coral by direct request.</span>
+        <a href="tel:12392447671" style="color: var(--cyan); font-weight: 700; text-decoration: none; white-space: nowrap;">Ask Thomas →</a>
+      </div>
+    </section>
+
+    <!-- Interactive Marine & RV Estimate Menu -->
+    <section class="section" id="packages">
+      <div class="packages-header-row reveal">
+        <div>
+          <div class="section-eyebrow">10-Second Estimate Menu</div>
+          <h2 class="section-heading">Select Your Boat Or RV Class.</h2>
+          <p class="section-sub">
+            Final multi-day pricing depends on vessel/coach length and oxidation level. Pick your class to preview starting estimates, then text your specs or call Thomas directly.
+          </p>
+        </div>
+
+        <div class="class-switcher" id="pageClassSwitcher">
+          <button type="button" class="class-pill active" data-veh="0">Boat / Console</button>
+          <button type="button" class="class-pill" data-veh="1">Yacht / Cruiser</button>
+          <button type="button" class="class-pill" data-veh="2">RV / Motorhome</button>
+          <button type="button" class="class-pill" data-veh="3">5th Wheel / Trailer</button>
+        </div>
+      </div>
+
+      <div class="packages-grid">
+        <article class="spotlight-card package-card reveal">
+          <div>
+            <span class="pkg-badge">Tier 01 — Deep Decon</span>
+            <h3 class="pkg-title">Salt &amp; UV Reset Wash</h3>
+            <div class="pkg-price-line">
+              <span class="pkg-price-from">Est. From</span>
+              <span class="pkg-price-val" id="cardPrice0">$399</span>
+            </div>
+            <ul class="pkg-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Salt-neutralizing snow foam wash &amp; non-skid / roof scrub</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Compartments, gutters, vinyl seats, trim &amp; brightwork</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Hydrophobic UV gloss topper &amp; streak-free glass</li>
+            </ul>
+          </div>
+          <button type="button" class="pkg-select-btn" data-open-drawer data-pkg="0">Customize By Length</button>
+        </article>
+
+        <article class="spotlight-card package-card featured reveal">
+          <div>
+            <span class="pkg-badge">Tier 02 — Most Requested</span>
+            <h3 class="pkg-title">Oxidation &amp; Sealant</h3>
+            <div class="pkg-price-line">
+              <span class="pkg-price-from">Est. From</span>
+              <span class="pkg-price-val" id="cardPrice1">$699</span>
+            </div>
+            <ul class="pkg-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Deep decontamination + machine compounding &amp; polish</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Removes chalky gelcoat/fiberglass oxidation &amp; water spots</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Space Age Polymer Sealant + vinyl/leather UV conditioning</li>
+            </ul>
+          </div>
+          <button type="button" class="pkg-select-btn" data-open-drawer data-pkg="1">Customize By Length</button>
+        </article>
+
+        <article class="spotlight-card package-card reveal">
+          <div>
+            <span class="pkg-badge">Tier 03 — Multi-Day Flagship</span>
+            <h3 class="pkg-title">System X Ceramic</h3>
+            <div class="pkg-price-line">
+              <span class="pkg-price-from">Est. From</span>
+              <span class="pkg-price-val" id="cardPrice2">$1,199</span>
+            </div>
+            <ul class="pkg-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Multi-stage gelcoat / clearcoat restoration to mirror clarity</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Authorized System X Marine / RV Ceramic Coating</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Maximum saltwater, Florida UV &amp; black-streak resistance</li>
+            </ul>
+          </div>
+          <button type="button" class="pkg-select-btn" data-open-drawer data-pkg="2">Customize By Length</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Verified Reviews -->
+    <section class="section" id="reviews">
+      <div class="reveal">
+        <div class="section-eyebrow">100% Recommended • 15+ Verified Reviews</div>
+        <h2 class="section-heading">Trusted By SWFL Boaters &amp; RV Owners.</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="spotlight-card review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Thomas brought our 28ft center console back from heavy salt oxidation to a deep mirror shine right at the dock. 18 years of experience shows immediately."</p>
+          <div class="review-author">Captain Greg M.</div>
+          <div class="review-car">Marco Island / Naples</div>
+        </div>
+
+        <div class="spotlight-card review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Traveled up to Sarasota for our Class A diesel pusher. Removed years of road film and sealed the fiberglass roof and sidewalls against the Florida sun."</p>
+          <div class="review-author">David K.</div>
+          <div class="review-car">Sarasota, FL</div>
+        </div>
+
+        <div class="spotlight-card review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Multi-day System X ceramic job on our 34ft cruiser — saltwater beads straight off the hull and washdowns take half the time now."</p>
+          <div class="review-author">Mark &amp; Elena R.</div>
+          <div class="review-car">Cape Coral / Fort Myers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
+    <div class="closing-band reveal">
+      <div class="closing-card">
+        <div class="section-eyebrow">Licensed &amp; Insured • Owner Operated</div>
+        <h2>Lock In Your Multi-Day Boat Or RV Slot.</h2>
+        <p>Prefer to talk through your vessel or coach directly? Tap below to call Thomas Halvorsen, or build a 10-second spec text for an accurate quote.</p>
+        <div class="closing-actions">
+          <a href="tel:12392447671" class="btn-luxury" id="closingCallBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call (239) 244-7671
+          </a>
+          <button type="button" class="btn-call-hero" data-open-drawer>
+            Build Quote Text
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span id="footerBiz">SPACE AGE SEALANTS LLC</span> &nbsp;•&nbsp; Certified System X Installer &nbsp;•&nbsp;
+    <a href="https://www.facebook.com/profile.php?id=61578512172652" target="_blank" rel="noopener">Facebook</a> &nbsp;•&nbsp;
+    <a href="mailto:spaceagesealantsllc@yahoo.com">spaceagesealantsllc@yahoo.com</a>
+  </footer>
+
+  <!-- Sticky Floating Bar (Mobile Bottom Bar / Desktop Bottom-Right Dock) -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-info">
+      <span id="floatingLabel">Boat / Console Est.</span>
+      <strong id="floatingPrice">$649</strong>
+    </div>
+    <div class="floating-btns">
+      <a href="tel:12392447671" class="floating-call" id="floatingCallBtn" aria-label="Call Thomas">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <button type="button" class="floating-trigger" data-open-drawer>Build Quote</button>
+    </div>
+  </div>
+
+  <!-- Slide-Out Quote Drawer (Mobile Bottom Sheet / Desktop Right Panel) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="quote-drawer" id="quoteDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span>Space Age Sealants LLC</span>
+        <h3>Boat &amp; RV Quote Builder</h3>
+      </div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close Quote Builder">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="field-group">
+        <div class="field-label"><span>01 / Boat or RV Class</span></div>
+        <div class="grid-2" id="vehicleGrid">
+          <button type="button" class="opt-card active" data-veh="0">
+            <div class="opt-title">Boat / Console</div>
+            <div class="opt-sub">Marco Island – Sarasota</div>
+          </button>
+          <button type="button" class="opt-card" data-veh="1">
+            <div class="opt-title">Yacht / Cruiser</div>
+            <div class="opt-sub">Marco Island – Sarasota</div>
+          </button>
+          <button type="button" class="opt-card" data-veh="2">
+            <div class="opt-title">RV / Motorhome</div>
+            <div class="opt-sub">Marco Island – Sarasota</div>
+          </button>
+          <button type="button" class="opt-card" data-veh="3">
+            <div class="opt-title">5th Wheel / Trailer</div>
+            <div class="opt-sub">Marco Island – Sarasota</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label"><span id="sizeGroupLabel">02 / Vessel Length (LOA)</span></div>
+        <div class="chip-grid" id="sizeChips">
+          <button type="button" class="chip-btn active" data-size="0">Under 24 ft</button>
+          <button type="button" class="chip-btn" data-size="1">24 – 32 ft (+$200)</button>
+          <button type="button" class="chip-btn" data-size="2">33 – 42 ft+ (+$425)</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label"><span>03 / Protection Level</span></div>
+        <div class="pkg-stack" id="drawerPkgList">
+          <button type="button" class="pkg-opt" data-pkg="0">
+            <div>
+              <div class="opt-title">Salt &amp; UV Reset Wash</div>
+              <div class="opt-sub">Foam decon, non-skid/roof scrub &amp; UV topper</div>
+            </div>
+            <div class="pkg-opt-price" id="drawerPkgPrice0">$399</div>
+          </button>
+          <button type="button" class="pkg-opt active" data-pkg="1">
+            <div>
+              <div class="opt-title">Oxidation Polish &amp; Sealant</div>
+              <div class="opt-sub">Compounding + Space Age polymer sealant</div>
+            </div>
+            <div class="pkg-opt-price" id="drawerPkgPrice1">$699</div>
+          </button>
+          <button type="button" class="pkg-opt" data-pkg="2">
+            <div>
+              <div class="opt-title">Certified System X Ceramic</div>
+              <div class="opt-sub">Multi-day correction + System X Marine/RV ceramic</div>
+            </div>
+            <div class="pkg-opt-price" id="drawerPkgPrice2">$1,199</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label"><span>04 / Condition &amp; Online Credit</span></div>
+
+        <div class="toggle-item" id="toggleOxidation">
+          <div>
+            <div class="opt-title">Heavy Gelcoat Oxidation / Chalk</div>
+            <div class="opt-sub">Multi-pass heavy compounding restoration</div>
+          </div>
+          <div class="toggle-right">
+            <span class="toggle-delta">+$175</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="toggle-item" id="toggleInterior">
+          <div>
+            <div class="opt-title">Vinyl, Non-Skid / Roof &amp; Interior Seal</div>
+            <div class="opt-sub">Deep cabin clean + UV stain &amp; mildew barrier</div>
+          </div>
+          <div class="toggle-right">
+            <span class="toggle-delta">+$125</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="toggle-item active credit-row" id="toggleCredit">
+          <div>
+            <div class="opt-title" id="promoLabel">Online Project Credit</div>
+            <div class="opt-sub">Applied automatically to web estimates</div>
+          </div>
+          <div class="toggle-right">
+            <span class="toggle-delta credit">-$50</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label"><span>05 / Preferred Project Window</span></div>
+        <div class="chip-grid" id="dayChips">
+          <button type="button" class="chip-btn active" data-val="This Week">This Week</button>
+          <button type="button" class="chip-btn" data-val="Next Week">Next Week</button>
+          <button type="button" class="chip-btn" data-val="Flexible Dates">Flexible</button>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom: 4px;">
+        <div class="field-label"><span>Ready-To-Send Quote Text</span></div>
+        <div class="sms-preview-card" id="smsPreview"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span class="total-label">Est. Starting Quote</span>
+        <div class="total-nums">
+          <span class="old-amt" id="oldAmt">$699</span>
+          <span class="live-amt" id="liveAmt">$649</span>
+        </div>
+      </div>
+      <div class="drawer-cta-row">
+        <a href="tel:12392447671" class="call-quote-btn" id="drawerCallBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Thomas
+        </a>
+        <a href="#" class="send-quote-btn" id="sendSmsBtn">
+          Text Quote
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </a>
+      </div>
+      <div class="footer-note">Exact multi-day quote confirmed by Thomas • Marco Island to Sarasota</div>
+    </div>
+  </aside>
+
+  <script>
+    document.title = `${BUSINESS_CONFIG.name} — ${BUSINESS_CONFIG.city}`;
+    document.getElementById("bizName").textContent = BUSINESS_CONFIG.name;
+    document.getElementById("bizCity").textContent = BUSINESS_CONFIG.city;
+    document.getElementById("footerBiz").textContent = BUSINESS_CONFIG.name;
+    document.getElementById("navPhoneText").textContent = BUSINESS_CONFIG.displayPhone;
+    document.getElementById("navPhoneLink").href = `tel:${BUSINESS_CONFIG.phone}`;
+    document.getElementById("heroCallBtn").href = `tel:${BUSINESS_CONFIG.phone}`;
+    document.getElementById("closingCallBtn").href = `tel:${BUSINESS_CONFIG.phone}`;
+    document.getElementById("drawerCallBtn").href = `tel:${BUSINESS_CONFIG.phone}`;
+    document.getElementById("floatingCallBtn").href = `tel:${BUSINESS_CONFIG.phone}`;
+    document.getElementById("promoLabel").textContent = BUSINESS_CONFIG.promoLabel;
+
+    let videoIsPlaying = false;
+
+    (function initHeroVideo() {
+      const videoEl = document.getElementById("heroVideo");
+      const canvasEl = document.getElementById("particleCanvas");
+      let currentSrc = "";
+      let triedFallback = false;
+
+      function activateVideo() {
+        videoIsPlaying = true;
+        videoEl.classList.add("ready");
+        canvasEl.classList.add("video-active");
+      }
+
+      function loadSource(src) {
+        if (!src || currentSrc === src) return;
+        currentSrc = src;
+        videoEl.src = src;
+        videoEl.load();
+        const playPromise = videoEl.play();
+        if (playPromise !== undefined) {
+          playPromise.then(activateVideo).catch(() => {});
+        }
+      }
+
+      function pickResponsiveVideo() {
+        triedFallback = false;
+        const isMobile = window.innerWidth < 900 || window.innerHeight > window.innerWidth;
+        const target = isMobile ? BUSINESS_CONFIG.mobileVideo : BUSINESS_CONFIG.desktopVideo;
+        loadSource(target);
+      }
+
+      videoEl.addEventListener("playing", activateVideo);
+      videoEl.addEventListener("loadeddata", activateVideo);
+      videoEl.addEventListener("error", () => {
+        if (!triedFallback) {
+          triedFallback = true;
+          const alt = currentSrc === BUSINESS_CONFIG.desktopVideo
+            ? BUSINESS_CONFIG.mobileVideo
+            : BUSINESS_CONFIG.desktopVideo;
+          currentSrc = "";
+          loadSource(alt);
+        } else {
+          videoIsPlaying = false;
+          videoEl.classList.remove("ready");
+          canvasEl.classList.remove("video-active");
+        }
+      });
+
+      pickResponsiveVideo();
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(pickResponsiveVideo, 200);
+      });
+    })();
+
+    (function initFallbackParticles() {
+      const canvas = document.getElementById("particleCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0, height = 0, dpr = 1;
+      const COUNT = window.innerWidth < 768 ? 180 : 320;
+      const pts = [];
+      let rotY = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.offsetWidth;
+        height = canvas.offsetHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      for (let i = 0; i < COUNT; i++) {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / COUNT);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        pts.push({
+          x: Math.sin(phi) * Math.cos(theta),
+          y: Math.cos(phi),
+          z: Math.sin(phi) * Math.sin(theta),
+          r: 1.1 + Math.random() * 1.4
+        });
+      }
+
+      function animate() {
+        if (!videoIsPlaying) {
+          rotY += 0.003;
+          ctx.clearRect(0, 0, width, height);
+          const radius = Math.min(width, height) * 0.34;
+          const cx = window.innerWidth >= 1024 ? width * 0.62 : width * 0.5;
+          const cy = window.innerWidth >= 1024 ? height * 0.48 : height * 0.32;
+
+          const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius * 1.4);
+          glow.addColorStop(0, "rgba(34, 211, 238, 0.2)");
+          glow.addColorStop(1, "rgba(3, 5, 8, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+
+          const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+          for (let i = 0; i < COUNT; i++) {
+            const p = pts[i];
+            const x1 = p.x * cosY - p.z * sinY;
+            const z1 = p.z * cosY + p.x * sinY;
+            const persp = 3.1 / (3.1 - z1);
+            const sx = cx + x1 * radius * persp;
+            const sy = cy + p.y * radius * persp;
+            const alpha = Math.max(0.14, Math.min(0.95, (z1 + 1.3) / 2.2));
+            ctx.fillStyle = `rgba(34, 211, 238, ${alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, p.r * persp, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      animate();
+    })();
+
+    (function initComparisonLab() {
+      const shell = document.getElementById("compareShell");
+      const beforeCanvas = document.getElementById("beforeCanvas");
+      const afterCanvas = document.getElementById("afterCanvas");
+      const beforePhoto = document.getElementById("beforePhoto");
+      const afterPhoto = document.getElementById("afterPhoto");
+
+      let usingRealPhotos = false;
+      let loadedCount = 0;
+
+      const testB = new Image();
+      const testA = new Image();
+      function checkRealPair() {
+        loadedCount++;
+        if (loadedCount === 2) {
+          usingRealPhotos = true;
+          beforePhoto.src = BUSINESS_CONFIG.beforeImg;
+          afterPhoto.src = BUSINESS_CONFIG.afterImg;
+          beforePhoto.style.display = "block";
+          afterPhoto.style.display = "block";
+          beforeCanvas.style.display = "none";
+          afterCanvas.style.display = "none";
+        }
+      }
+      testB.onload = checkRealPair;
+      testA.onload = checkRealPair;
+      testB.src = BUSINESS_CONFIG.beforeImg;
+      testA.src = BUSINESS_CONFIG.afterImg;
+
+      const droplets = Array.from({ length: 36 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 2.2 + Math.random() * 5.5,
+        vy: 0.0003 + Math.random() * 0.0006
+      }));
+
+      let shinePhase = 0;
+
+      function drawProceduralSurfaces() {
+        if (usingRealPhotos) return;
+        const w = shell.offsetWidth;
+        const h = shell.offsetHeight;
+        if (w === 0 || h === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        if (beforeCanvas.width !== Math.floor(w * dpr)) {
+          beforeCanvas.width = afterCanvas.width = Math.floor(w * dpr);
+          beforeCanvas.height = afterCanvas.height = Math.floor(h * dpr);
+
+          const bctx = beforeCanvas.getContext("2d");
+          bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const bg = bctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, "#334155");
+          bg.addColorStop(0.5, "#475569");
+          bg.addColorStop(1, "#1e293b");
+          bctx.fillStyle = bg;
+          bctx.fillRect(0, 0, w, h);
+
+          for (let i = 0; i < 110; i++) {
+            const x = Math.random() * w;
+            const y = Math.random() * h;
+            const rad = 16 + Math.random() * 68;
+            const rg = bctx.createRadialGradient(x, y, 2, x, y, rad);
+            rg.addColorStop(0, "rgba(226, 232, 240, 0.15)");
+            rg.addColorStop(1, "rgba(226, 232, 240, 0)");
+            bctx.fillStyle = rg;
+            bctx.beginPath();
+            bctx.arc(x, y, rad, 0, Math.PI * 2);
+            bctx.fill();
+          }
+
+          bctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+          bctx.lineWidth = 0.8;
+          for (let i = 0; i < 45; i++) {
+            bctx.beginPath();
+            bctx.arc(Math.random() * w, Math.random() * h, 14 + Math.random() * 24, 0, Math.PI * 1.4);
+            bctx.stroke();
+          }
+          bctx.fillStyle = "rgba(255,255,255,0.06)";
+          bctx.fillRect(0, h * 0.72, w, 2);
+        }
+
+        const actx = afterCanvas.getContext("2d");
+        actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        shinePhase += 0.012;
+
+        const ag = actx.createLinearGradient(0, 0, w, h);
+        ag.addColorStop(0, "#020617");
+        ag.addColorStop(0.45, "#061b33");
+        ag.addColorStop(0.75, "#030a16");
+        ag.addColorStop(1, "#020617");
+        actx.fillStyle = ag;
+        actx.fillRect(0, 0, w, h);
+
+        const sweepX = (Math.sin(shinePhase) * 0.4 + 0.55) * w;
+        const refl = actx.createLinearGradient(sweepX - w * 0.35, 0, sweepX + w * 0.35, h);
+        refl.addColorStop(0, "rgba(34, 211, 238, 0)");
+        refl.addColorStop(0.45, "rgba(34, 211, 238, 0.22)");
+        refl.addColorStop(0.5, "rgba(255, 255, 255, 0.28)");
+        refl.addColorStop(0.56, "rgba(34, 211, 238, 0.14)");
+        refl.addColorStop(1, "rgba(34, 211, 238, 0)");
+        actx.fillStyle = refl;
+        actx.fillRect(0, 0, w, h);
+
+        actx.fillStyle = "rgba(34, 211, 238, 0.55)";
+        actx.fillRect(0, h * 0.72, w, 2);
+
+        for (const d of droplets) {
+          d.y += d.vy;
+          if (d.y > 1.05) { d.y = -0.05; d.x = Math.random(); }
+          const dx = d.x * w;
+          const dy = d.y * h;
+
+          actx.fillStyle = "rgba(0, 0, 0, 0.45)";
+          actx.beginPath();
+          actx.arc(dx + 1.5, dy + 2, d.r, 0, Math.PI * 2);
+          actx.fill();
+
+          const dg = actx.createRadialGradient(dx - d.r * 0.3, dy - d.r * 0.3, d.r * 0.1, dx, dy, d.r);
+          dg.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+          dg.addColorStop(0.35, "rgba(103, 232, 249, 0.55)");
+          dg.addColorStop(1, "rgba(14, 116, 144, 0.25)");
+          actx.fillStyle = dg;
+          actx.beginPath();
+          actx.arc(dx, dy, d.r, 0, Math.PI * 2);
+          actx.fill();
+        }
+
+        requestAnimationFrame(drawProceduralSurfaces);
+      }
+
+      requestAnimationFrame(drawProceduralSurfaces);
+
+      let dragging = false;
+      function setSplit(clientX) {
+        const rect = shell.getBoundingClientRect();
+        const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+        shell.style.setProperty("--split", pct.toFixed(2) + "%");
+      }
+
+      shell.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        shell.setPointerCapture(e.pointerId);
+        setSplit(e.clientX);
+      });
+      shell.addEventListener("pointermove", (e) => {
+        if (dragging) setSplit(e.clientX);
+      });
+      shell.addEventListener("pointerup", () => { dragging = false; });
+      shell.addEventListener("pointercancel", () => { dragging = false; });
+    })();
+
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    const navbar = document.getElementById("navbar");
+    const floatingBar = document.getElementById("floatingBar");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      navbar.classList.toggle("scrolled", y > 35);
+      floatingBar.classList.toggle("visible", y > window.innerHeight * 0.55);
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    document.querySelectorAll(".count-up").forEach((el) => {
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || "";
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / 1000, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    const VEHICLES = [
+      {
+        name: "Boat / Center Console",
+        zone: "Marco Island – Sarasota",
+        sizeTitle: "02 / Vessel Length (LOA)",
+        prices: [399, 699, 1199],
+        sizes: [
+          { label: "Under 24 ft", delta: 0 },
+          { label: "24 – 32 ft (+$200)", delta: 200 },
+          { label: "33 – 42 ft+ (+$425)", delta: 425 }
+        ]
+      },
+      {
+        name: "Yacht / Cabin Cruiser",
+        zone: "Marco Island – Sarasota",
+        sizeTitle: "02 / Yacht Length (LOA)",
+        prices: [649, 1149, 1899],
+        sizes: [
+          { label: "30 – 38 ft", delta: 0 },
+          { label: "39 – 48 ft (+$350)", delta: 350 },
+          { label: "49 ft+ (+$650)", delta: 650 }
+        ]
+      },
+      {
+        name: "RV / Motorhome",
+        zone: "Marco Island – Sarasota",
+        sizeTitle: "02 / Coach Length",
+        prices: [425, 749, 1299],
+        sizes: [
+          { label: "Class B/C (<28 ft)", delta: 0 },
+          { label: "Class A 28–36ft (+$200)", delta: 200 },
+          { label: "Diesel 37–45ft (+$400)", delta: 400 }
+        ]
+      },
+      {
+        name: "5th Wheel / Travel Trailer",
+        zone: "Marco Island – Sarasota",
+        sizeTitle: "02 / Trailer Length",
+        prices: [375, 649, 1099],
+        sizes: [
+          { label: "Under 26 ft", delta: 0 },
+          { label: "26 – 35 ft (+$175)", delta: 175 },
+          { label: "36 ft+ (+$325)", delta: 325 }
+        ]
+      }
+    ];
+
+    const PACKAGES = [
+      { name: "Salt & UV Reset Wash" },
+      { name: "Oxidation Polish & Sealant" },
+      { name: "Certified System X Ceramic" }
+    ];
+
+    let vehIdx = 0;
+    let sizeIdx = 0;
+    let pkgIdx = 1;
+    let oxidationOn = false;
+    let interiorOn = false;
+    let creditOn = true;
+    let selDay = "This Week";
+    let displayedPrice = 649;
+
+    const drawer = document.getElementById("quoteDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const oldAmtEl = document.getElementById("oldAmt");
+    const liveAmtEl = document.getElementById("liveAmt");
+    const floatingPriceEl = document.getElementById("floatingPrice");
+    const floatingLabelEl = document.getElementById("floatingLabel");
+    const smsPreviewEl = document.getElementById("smsPreview");
+    const sendSmsBtn = document.getElementById("sendSmsBtn");
+
+    function buildSmsHref(phone, text) {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const sep = isIOS ? "&" : "?";
+      return `sms:+${phone}${sep}body=${encodeURIComponent(text)}`;
+    }
+
+    function animatePrice(from, to, duration) {
+      if (from === to) {
+        liveAmtEl.textContent = "$" + to.toLocaleString();
+        floatingPriceEl.textContent = "$" + to.toLocaleString();
+        return;
+      }
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(from + (to - from) * eased);
+        liveAmtEl.textContent = "$" + val.toLocaleString();
+        floatingPriceEl.textContent = "$" + val.toLocaleString();
+        if (p < 1) requestAnimationFrame(frame);
+        else displayedPrice = to;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function syncVehicleUI() {
+      document.querySelectorAll("#vehicleGrid .opt-card").forEach((b) => {
+        b.classList.toggle("active", parseInt(b.dataset.veh, 10) === vehIdx);
+      });
+      document.querySelectorAll("#pageClassSwitcher .class-pill").forEach((b) => {
+        b.classList.toggle("active", parseInt(b.dataset.veh, 10) === vehIdx);
+      });
+
+      const v = VEHICLES[vehIdx];
+      document.getElementById("sizeGroupLabel").textContent = v.sizeTitle;
+
+      document.querySelectorAll("#sizeChips .chip-btn").forEach((btn, i) => {
+        btn.textContent = v.sizes[i].label;
+        btn.classList.toggle("active", i === sizeIdx);
+      });
+    }
+
+    function updateQuote() {
+      const v = VEHICLES[vehIdx];
+      PACKAGES.forEach((_, idx) => {
+        const dynamicPrice = "$" + v.prices[idx].toLocaleString();
+        document.getElementById(`drawerPkgPrice${idx}`).textContent = dynamicPrice;
+        document.getElementById(`cardPrice${idx}`).textContent = dynamicPrice;
+      });
+
+      const pkg = PACKAGES[pkgIdx];
+      const sizeObj = v.sizes[sizeIdx];
+      let subtotal = v.prices[pkgIdx] + sizeObj.delta;
+      const extras = [];
+
+      if (oxidationOn) {
+        subtotal += 175;
+        extras.push("Heavy Gelcoat Oxidation Compounding (+$175)");
+      }
+      if (interiorOn) {
+        subtotal += 125;
+        extras.push("Vinyl / Non-Skid / Roof & Interior Seal (+$125)");
+      }
+
+      let finalTotal = subtotal;
+      if (creditOn) {
+        finalTotal = Math.max(199, subtotal - 50);
+        extras.push("$50 Online Project Credit");
+        oldAmtEl.style.display = "inline";
+        oldAmtEl.textContent = "$" + subtotal.toLocaleString();
+      } else {
+        oldAmtEl.style.display = "none";
+      }
+
+      floatingLabelEl.textContent = `${v.name} Est.`;
+      animatePrice(displayedPrice, finalTotal, 220);
+
+      const smsText =
+        `Hi Thomas (${BUSINESS_CONFIG.name}), I built a Boat/RV quote on your site:\n` +
+        `• Class: ${v.name}\n` +
+        `• Length: ${sizeObj.label.replace(/\s*\(\+\$\d+\)/, "")}\n` +
+        `• Package: ${pkg.name}\n` +
+        `• Options: ${extras.length ? extras.join(", ") : "Standard"}\n` +
+        `• Service Area: ${v.zone}\n` +
+        `• Target Window: ${selDay}\n` +
+        `• Est. Starting Total: $${finalTotal.toLocaleString()}\n\n` +
+        `Give me a quick call when you have a minute to confirm exact multi-day pricing and scheduling!`;
+
+      smsPreviewEl.textContent = smsText;
+      sendSmsBtn.href = buildSmsHref(BUSINESS_CONFIG.phone, smsText);
+    }
+
+    function openDrawer(preselectPkg) {
+      if (typeof preselectPkg === "number") {
+        pkgIdx = preselectPkg;
+        document.querySelectorAll("#drawerPkgList .pkg-opt").forEach((b) => {
+          b.classList.toggle("active", parseInt(b.dataset.pkg, 10) === pkgIdx);
+        });
+        updateQuote();
+      }
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+    }
+
+    document.querySelectorAll("[data-open-drawer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pkgAttr = btn.getAttribute("data-pkg");
+        openDrawer(pkgAttr !== null ? parseInt(pkgAttr, 10) : undefined);
+      });
+    });
+
+    document.querySelectorAll("[data-quick-veh]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        vehIdx = parseInt(btn.dataset.quickVeh, 10);
+        sizeIdx = 0;
+        syncVehicleUI();
+        updateQuote();
+        openDrawer();
+      });
+    });
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    document.querySelectorAll("#vehicleGrid .opt-card, #pageClassSwitcher .class-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        vehIdx = parseInt(btn.dataset.veh, 10);
+        sizeIdx = 0;
+        syncVehicleUI();
+        updateQuote();
+      });
+    });
+
+    document.querySelectorAll("#sizeChips .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sizeIdx = parseInt(btn.dataset.size, 10);
+        syncVehicleUI();
+        updateQuote();
+      });
+    });
+
+    document.querySelectorAll("#drawerPkgList .pkg-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#drawerPkgList .pkg-opt").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        pkgIdx = parseInt(btn.dataset.pkg, 10);
+        updateQuote();
+      });
+    });
+
+    document.getElementById("toggleOxidation").addEventListener("click", function () {
+      oxidationOn = !oxidationOn;
+      this.classList.toggle("active", oxidationOn);
+      updateQuote();
+    });
+
+    document.getElementById("toggleInterior").addEventListener("click", function () {
+      interiorOn = !interiorOn;
+      this.classList.toggle("active", interiorOn);
+      updateQuote();
+    });
+
+    document.getElementById("toggleCredit").addEventListener("click", function () {
+      creditOn = !creditOn;
+      this.classList.toggle("active", creditOn);
+      updateQuote();
+    });
+
+    document.querySelectorAll("#dayChips .chip-btn").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#dayChips .chip-btn").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        selDay = c.dataset.val;
+        updateQuote();
+      });
+    });
+
+    syncVehicleUI();
+    updateQuote();
+  </script>
+</body>
+</html>
